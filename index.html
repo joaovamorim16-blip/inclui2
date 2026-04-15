@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Inclusão</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #444918; /* cor suave elegante */
+  --light: #f7f9fa;
+  --text: #222;
+  --gray: #666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: var(--text);
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: #444918;
+  backdrop-filter: blur(10px);
+  padding: 15px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 600;
+  color: var(--light);
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: var(--light);
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+nav a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  background: #fdf6e0;
+  margin-top: 70px;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  color: var(--text);
+  margin-bottom: 25px;
+}
+
+.hero-text button {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-text button:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+/* IMAGEM */
+.hero img {
+  width: 420px;
+  border-radius: 10px;
+  transition: 0.4s;
+}
+
+.hero img:hover {
+  transform: scale(1.03);
+}
+
+/* SECTION */
+.section {
+  padding: 100px 80px;
+}
+
+.section h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.section p {
+  color: var(--gray);
+  margin-bottom: 50px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background:#fcfcfc;
+  padding: 30px;
+  border-radius: 8px;
+  border-top: 3px solid var(--primary);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.card p {
+  font-size: 14px;
+  color: #777;
+}
+
+/* FOOTER */
+footer {
+  background: #444918;
+  color: #fffcfc;
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+}
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:10px;
+  margin:5px;
+  font-size:16px;
+  cursor:pointer;
+  background:#fdf6e0;
+  color:#444918;
+}
+
+.big-text{font-size:22px;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Inclui+</div>
+  <nav>
+    <a href="#">Início</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="container"></div>
+<div class="buttons">
+    <button onclick="aumentarFonte()">Aumentar Fonte</button>
+    <button onclick="contraste()">Alto Contraste</button>
+    <button onclick="lerTexto()">🔊 Ouvir</button>
+  </div>
+</div>
+</header>
+
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Inclusão que transforma vidas</h1>
+    <p>Promovemos acesso, oportunidades e respeito para construir uma sociedade mais justa.</p>
+    <button>Explorar Projetos</button>
+  </div>
+
+  <img src="https://i.pinimg.com/1200x/17/eb/30/17eb301da3368e093f7e50472c3c8147.jpg" alt="">
+
+</section>
+
+<footer>
+  © 2026 Instituto Inclusão — Todos os direitos reservados
+</footer>
+<script>
+    function aumentarFonte(){
+      document.body.classList.toggle("big-text");
+    }
+    
+    function contraste(){
+      document.body.classList.toggle("high-contrast");
+    }
+    
+    function lerTexto(){
+      const texto = document.body.innerText;
+      const fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      speechSynthesis.speak(fala);
+    }
+    </script>
+
+</body>
+</html>
